@@ -100,8 +100,8 @@ function renderDiscover() {
     const textMatch = `${book.title} ${book.author} ${book.genre} ${book.description}`.toLowerCase().includes(query);
     return genreMatch && textMatch;
   });
-  if (sortBy === "shortest") matches = matches.slice().sort((a, b) => parseFloat(a.length) - parseFloat(b.length));
-  if (sortBy === "chapters") matches = matches.slice().sort((a, b) => b.chapters - a.chapters);
+  if (sortBy === "shortest") matches.sort((a, b) => parseFloat(a.length) - parseFloat(b.length));
+  else if (sortBy === "chapters") matches.sort((a, b) => b.chapters - a.chapters);
   document.getElementById("discoverBooks").innerHTML = matches.map((book) => `
     <article class="discover-card">
       ${bookCover(book)}
@@ -247,14 +247,15 @@ function updateRecordingUI() {
   const levels = document.getElementById("audioLevels");
   const submit = document.getElementById("submitRecording");
   const playbackReview = document.getElementById("playbackReview");
-  button.classList.toggle("is-recording", recordingStarted && !recordingPaused);
-  button.setAttribute("aria-label", recordingStarted && !recordingPaused ? "Pause recording" : "Start recording");
-  label.textContent = recordingStarted && !recordingPaused ? "Pause recording" : recordingPaused ? "Resume recording" : "Start recording";
-  status.textContent = recordingStarted && !recordingPaused ? "Recording simulation in progress…" : recordingPaused ? "Simulation paused" : recordingSeconds > 0 ? "Simulation ready to submit" : "Ready when you are";
-  levels.classList.toggle("recording", recordingStarted && !recordingPaused);
-  playbackReview.classList.toggle("hidden", recordingSeconds === 0 || (recordingStarted && !recordingPaused));
+  const isRecording = recordingStarted && !recordingPaused;
+  button.classList.toggle("is-recording", isRecording);
+  button.setAttribute("aria-label", isRecording ? "Pause recording" : "Start recording");
+  label.textContent = isRecording ? "Pause recording" : recordingPaused ? "Resume recording" : "Start recording";
+  status.textContent = isRecording ? "Recording simulation in progress…" : recordingPaused ? "Simulation paused" : recordingSeconds > 0 ? "Simulation ready to submit" : "Ready when you are";
+  levels.classList.toggle("recording", isRecording);
+  playbackReview.classList.toggle("hidden", recordingSeconds === 0 || isRecording);
   document.getElementById("recordingTimer").textContent = formatTime(recordingSeconds);
-  submit.disabled = recordingSeconds === 0 || (recordingStarted && !recordingPaused);
+  submit.disabled = recordingSeconds === 0 || isRecording;
 }
 
 document.getElementById("recordToggle").addEventListener("click", () => {
