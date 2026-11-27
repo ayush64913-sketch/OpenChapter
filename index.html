@@ -1,0 +1,242 @@
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6f6f6" />
+    <meta
+      name="description"
+      content="A welcoming workspace for audiobook volunteers and readers."
+    />
+    <title>OpenChapter — Volunteer audio library</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+        <a class="brand" href="#" aria-label="OpenChapter home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <path d="M5 8.5c4.2-1.6 8-.9 11 1.7v15c-3-2.6-6.8-3.3-11-1.7v-15Z" />
+              <path d="M27 8.5c-4.2-1.6-8-.9-11 1.7v15c3-2.6 6.8-3.3 11-1.7v-15Z" />
+              <path d="M16 10v15" />
+            </svg>
+          </span>
+          <span class="brand-name">open<span>chapter</span></span>
+        </a>
+
+        <div class="workspace-label">WORKSPACE</div>
+        <nav class="nav-list" id="workspaceNav" aria-label="Workspace"></nav>
+
+        <div class="sidebar-bottom">
+          <div class="help-card">
+            <span class="help-spark" aria-hidden="true">✦</span>
+            <strong>Every voice opens a world.</strong>
+            <p>Your next chapter is one recording away.</p>
+            <button class="text-button" data-view="discover">
+              Explore projects <span aria-hidden="true">→</span>
+            </button>
+          </div>
+          <button class="nav-link help-link" data-view="help">
+            <span class="nav-icon" aria-hidden="true">?</span>
+            <span>Help &amp; guidance</span>
+          </button>
+          <button class="profile-button" aria-label="Account: Alex Morgan">
+            <span class="avatar">AM</span>
+            <span class="profile-copy"><strong>Alex Morgan</strong><small>Volunteer reader</small></span>
+            <span class="profile-more" aria-hidden="true">···</span>
+          </button>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <button class="mobile-menu icon-button" id="menuToggle" aria-label="Open navigation" aria-expanded="false">
+            <span aria-hidden="true">☰</span>
+          </button>
+          <div class="breadcrumb"><span>Workspace</span><span class="crumb-divider">/</span><strong id="breadcrumbCurrent">Overview</strong></div>
+          <div class="topbar-actions">
+            <button class="icon-button notification-button" aria-label="Notifications, 2 unread">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" /></svg>
+              <span class="notification-dot"></span>
+            </button>
+            <span class="topbar-divider"></span>
+            <button class="topbar-user" aria-label="Open account menu">
+              <span class="avatar avatar-small">AM</span><span>Alex Morgan</span><span class="chevron">⌄</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="page-wrap">
+          <section class="view-panel" id="overviewView" aria-labelledby="welcomeTitle">
+            <div class="welcome-row">
+              <div>
+                <p class="eyebrow"><span class="eyebrow-dot"></span> <span id="todayDate"></span></p>
+                <h1 id="welcomeTitle">Good morning, Alex <span class="wave" aria-hidden="true">✦</span></h1>
+                <p class="welcome-subtitle">A little time and your voice can take someone anywhere.</p>
+              </div>
+              <button class="button button-primary" data-view="discover"><span aria-hidden="true">＋</span> Find a book to record</button>
+            </div>
+
+            <section class="hero-card" aria-label="Continue your current recording">
+              <div class="hero-art" aria-hidden="true">
+                <div class="art-sun"></div><div class="art-hill art-hill-back"></div><div class="art-hill art-hill-front"></div>
+                <div class="art-book"><span></span><i></i><b></b></div>
+                <span class="art-star star-one">✦</span><span class="art-star star-two">✧</span>
+              </div>
+              <div class="hero-copy">
+                <div class="hero-kicker"><span class="live-dot"></span> PICK UP WHERE YOU LEFT OFF</div>
+                <h2>The Secret Garden</h2>
+                <p class="hero-author">by Frances Hodgson Burnett <span class="meta-separator">·</span> Chapter 4 of 12</p>
+                <div class="progress-label"><span>Recording progress</span><strong>32%</strong></div>
+                <div class="progress-track" role="progressbar" aria-label="Recording progress" aria-valuenow="32" aria-valuemin="0" aria-valuemax="100"><span style="width: 32%"></span></div>
+                <div class="hero-footer"><span>Last recorded 2 days ago</span><button class="button button-light" id="continueRecording">Continue recording <span aria-hidden="true">→</span></button></div>
+              </div>
+            </section>
+
+            <section class="stats-grid" aria-label="Your impact">
+              <article class="stat-card">
+                <div class="stat-top"><span class="stat-icon mint-icon" aria-hidden="true">◷</span><span class="stat-trend">↗ 12%</span></div>
+                <div class="stat-value">8.5 <span>hrs</span></div><div class="stat-label">Time given this month</div>
+                <div class="stat-footnote">You’re making a real difference</div>
+              </article>
+              <article class="stat-card">
+                <div class="stat-top"><span class="stat-icon peach-icon" aria-hidden="true">▤</span><span class="stat-period">ALL TIME</span></div>
+                <div class="stat-value">24</div><div class="stat-label">Chapters recorded</div>
+                <div class="stat-footnote">Across 6 wonderful books</div>
+              </article>
+              <article class="stat-card impact-card">
+                <div class="stat-top"><span class="stat-icon lavender-icon" aria-hidden="true">♡</span><span class="stat-period">YOUR IMPACT</span></div>
+                <div class="stat-value">138 <span>listeners</span></div><div class="stat-label">Can enjoy your recordings</div>
+                <div class="stat-footnote">That’s a lot of new worlds.</div>
+              </article>
+            </section>
+
+            <section class="lower-grid">
+              <div class="section-block opportunities">
+                <div class="section-heading">
+                  <div><p class="section-kicker">MADE FOR YOUR VOICE</p><h2>Books looking for a reader</h2></div>
+                  <button class="inline-link" data-view="discover">See all books <span aria-hidden="true">→</span></button>
+                </div>
+                <div class="book-list" id="featuredBooks"></div>
+              </div>
+              <aside class="section-block activity-block">
+                <div class="section-heading"><div><p class="section-kicker">YOUR JOURNEY</p><h2>Recent activity</h2></div><button class="more-button" aria-label="More activity options">···</button></div>
+                <div class="activity-list">
+                  <div class="activity-item"><span class="activity-icon activity-check" aria-hidden="true">✓</span><div><strong>Chapter approved</strong><p>The Secret Garden · Chapter 3</p><small>Yesterday, 4:32 PM</small></div></div>
+                  <div class="activity-item"><span class="activity-icon activity-mic" aria-hidden="true">◉</span><div><strong>Recording submitted</strong><p>The Secret Garden · Chapter 4</p><small>Oct 19, 2024</small></div></div>
+                  <div class="activity-item"><span class="activity-icon activity-star" aria-hidden="true">✦</span><div><strong>You reached 20 chapters!</strong><p>What a milestone. Keep going.</p><small>Oct 15, 2024</small></div></div>
+                </div>
+                <button class="activity-link" data-view="recordings">View all activity <span aria-hidden="true">→</span></button>
+              </aside>
+            </section>
+          </section>
+
+          <section class="view-panel hidden" id="discoverView" aria-labelledby="discoverTitle">
+            <div class="page-heading">
+              <div><p class="eyebrow"><span class="eyebrow-dot"></span> YOUR NEXT STORY STARTS HERE</p><h1 id="discoverTitle">Find a book to record</h1><p class="welcome-subtitle">Choose a story that speaks to you. Every book needs a voice like yours.</p></div>
+            </div>
+            <div class="discover-toolbar">
+              <label class="search-box"><span aria-hidden="true">⌕</span><input id="bookSearch" type="search" placeholder="Search by title, author, or genre…" aria-label="Search books" /></label>
+              <label class="filter-label">Sort by <select id="sortBooks" aria-label="Sort books"><option value="recommended">Recommended</option><option value="shortest">Shortest first</option><option value="chapters">Most chapters</option></select></label>
+            </div>
+            <div class="filter-chips" aria-label="Filter by genre">
+              <button class="filter-chip selected" data-filter="All" aria-pressed="true">All books <span>6</span></button>
+              <button class="filter-chip" data-filter="Fiction" aria-pressed="false">Fiction</button>
+              <button class="filter-chip" data-filter="Poetry" aria-pressed="false">Poetry</button>
+              <button class="filter-chip" data-filter="Biography" aria-pressed="false">Biography</button>
+              <button class="filter-chip" data-filter="Children's" aria-pressed="false">Children’s</button>
+            </div>
+            <div class="discover-summary"><strong id="resultsCount">6 books</strong><span>curated for your reading pace and interests</span></div>
+            <div class="discover-grid" id="discoverBooks"></div>
+            <div class="empty-state hidden" id="emptyState"><span aria-hidden="true">⌕</span><h2>No books found</h2><p>Try another title or choose a different genre.</p></div>
+          </section>
+
+          <section class="view-panel hidden" id="recordingsView" aria-labelledby="recordingsTitle">
+            <div class="page-heading"><div><p class="eyebrow"><span class="eyebrow-dot"></span> YOUR READING DESK</p><h1 id="recordingsTitle">My recordings</h1><p class="welcome-subtitle">Keep track of the stories you’re bringing to life.</p></div><button class="button button-primary" data-view="discover">＋ Find a book to record</button></div>
+            <div class="recording-summary"><div><strong>1</strong><span>In progress</span></div><div><strong>2</strong><span>Awaiting review</span></div><div><strong>21</strong><span>Approved chapters</span></div></div>
+            <div class="recording-table-wrap"><table class="recording-table"><thead><tr><th>BOOK &amp; CHAPTER</th><th>STATUS</th><th>LAST UPDATED</th><th></th></tr></thead><tbody id="recordingTableRows"></tbody></table></div>
+            <div class="mobile-recording-list" id="mobileRecordingList"></div>
+          </section>
+
+          <section class="view-panel hidden" id="libraryView" aria-labelledby="libraryTitle">
+            <div class="page-heading"><div><p class="eyebrow"><span class="eyebrow-dot"></span> STORIES READY TO ENJOY</p><h1 id="libraryTitle">Listening library</h1><p class="welcome-subtitle">Discover accessible audiobooks recorded by our volunteer community.</p></div></div>
+            <div class="library-feature"><div class="library-feature-art" aria-hidden="true">♫</div><div><p class="section-kicker">FEATURED THIS WEEK</p><h2>Stories that feel like home</h2><p>A hand-picked collection of gentle, familiar stories for a cozy afternoon.</p><button class="button button-light" id="playFeature">▶ &nbsp; Listen to collection</button></div></div>
+            <div class="library-player" role="group" aria-label="Spoken sample player">
+              <button class="button button-light" id="libraryPause" type="button" disabled>Pause</button>
+              <button class="button button-light" id="libraryStop" type="button" disabled>Stop</button>
+              <p class="library-status" id="libraryStatus" role="status" aria-live="polite">Choose a sample to hear a spoken preview.</p>
+            </div>
+            <div class="section-heading library-heading"><div><p class="section-kicker">COMMUNITY FAVORITES</p><h2>Ready when you are</h2></div></div>
+            <div class="library-grid" id="libraryBooks" aria-label="Audiobook catalog"></div>
+          </section>
+
+          <section class="view-panel hidden" id="reservationsView" aria-labelledby="reservationsTitle">
+            <div class="page-heading"><div><p class="eyebrow"><span class="eyebrow-dot"></span> READ TOGETHER</p><h1 id="reservationsTitle">Chapter reservation board</h1><p class="welcome-subtitle">Claim an unrecorded chapter to let other volunteers know you’re reading it. Demo claims reset when the page reloads.</p></div></div>
+            <p class="reservation-status" id="reservationStatus" role="status" aria-live="polite"></p>
+            <div class="reservation-board" id="reservationBoard" aria-label="Unrecorded chapters available to reserve"></div>
+          </section>
+
+          <section class="view-panel hidden" id="helpView" aria-labelledby="helpTitle">
+            <div class="page-heading"><div><p class="eyebrow"><span class="eyebrow-dot"></span> WE’RE HERE TO HELP</p><h1 id="helpTitle">A little guidance goes a long way</h1><p class="welcome-subtitle">Everything you need to feel comfortable behind the mic.</p></div></div>
+            <div class="help-grid">
+              <article class="guide-card"><span class="guide-icon">◉</span><h2>Getting started</h2><p>Set up your space, get comfortable with the recording tools, and find your first book.</p><button class="inline-link" data-open-guide="getting-started">Read the guide →</button></article>
+              <article class="guide-card"><span class="guide-icon guide-icon-peach">♫</span><h2>Recording tips</h2><p>Simple ways to make every chapter sound clear, warm, and easy to listen to.</p><button class="inline-link" data-open-guide="recording-tips">Explore tips →</button></article>
+              <article class="guide-card"><span class="guide-icon guide-icon-lavender">♡</span><h2>Accessibility first</h2><p>Learn how we work with blind and low-vision listeners to make great audio.</p><button class="inline-link" data-open-guide="accessibility">Learn more →</button></article>
+            </div>
+            <section class="guidelines" aria-labelledby="guidelinesTitle">
+              <p class="section-kicker">A COMFORTABLE LISTENING EXPERIENCE</p>
+              <h2 id="guidelinesTitle">Narration quality guidelines</h2>
+              <details class="guideline-item">
+                <summary>Clear pronunciation</summary>
+                <p>Speak each word clearly and naturally. If you are unsure how to pronounce a name, check the project notes or use a pronunciation guide.</p>
+              </details>
+              <details class="guideline-item">
+                <summary>Pace</summary>
+                <p>Read at a steady, unhurried pace. Pause briefly at punctuation and between paragraphs so listeners can follow along.</p>
+              </details>
+              <details class="guideline-item">
+                <summary>Describing diagrams and tables</summary>
+                <p>When project notes request it, explain the useful information in diagrams, charts, and tables in a concise, objective way. Say where the content appears before describing it.</p>
+              </details>
+            </section>
+            <div class="help-contact"><span aria-hidden="true">✉</span><div><strong>Still have a question?</strong><p>Our volunteer care team would love to help.</p></div><button class="button button-light" id="contactTeam">Get in touch</button></div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <dialog class="recording-dialog" id="recordingDialog" aria-labelledby="recordingDialogTitle">
+      <div class="dialog-top"><span class="dialog-label"><span class="live-dot"></span> RECORDING STUDIO</span><button class="dialog-close" id="closeDialog" aria-label="Close recording studio">×</button></div>
+      <div class="dialog-book-art" aria-hidden="true"><span>✿</span></div>
+      <p class="section-kicker dialog-book-label">THE SECRET GARDEN</p>
+      <h2 id="recordingDialogTitle">Chapter 4</h2>
+      <p class="dialog-subtitle">The robin who showed the way</p>
+      <div class="recording-status" id="recordingStatus" aria-live="polite">Ready when you are</div>
+      <div class="recording-timer" id="recordingTimer" aria-label="Recording simulation duration">00:00</div>
+      <div class="audio-levels" id="audioLevels" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <section class="playback-review hidden" id="playbackReview" aria-labelledby="playbackTitle">
+        <h3 id="playbackTitle">Playback review</h3>
+        <p>Preview your simulated take with spoken chapter text.</p>
+        <button class="button button-light" id="playbackToggle" type="button">▶ &nbsp; Play review</button>
+        <span class="playback-status" id="playbackStatus" role="status" aria-live="polite"></span>
+      </section>
+      <div class="recording-controls"><button class="studio-control" id="playSample" aria-label="Play chapter text">▸</button><button class="record-button" id="recordToggle" aria-label="Start recording"><span></span></button><button class="studio-control" id="resetRecording" aria-label="Reset recording">↺</button></div>
+      <div class="studio-control-labels"><span>Listen to text</span><span id="recordControlLabel">Start recording</span><span>Start over</span></div>
+      <div class="recording-note"><span aria-hidden="true">ⓘ</span> Practice mode: recording and waveform are simulated; no microphone audio is captured. You can pause or start again anytime.</div>
+      <button class="button button-primary submit-button" id="submitRecording" disabled>Submit chapter for review <span aria-hidden="true">→</span></button>
+    </dialog>
+
+    <dialog class="info-dialog" id="infoDialog" aria-labelledby="infoDialogTitle">
+      <div class="dialog-top"><span class="dialog-label">OPENCHAPTER</span><button class="dialog-close" id="closeInfoDialog" aria-label="Close">×</button></div>
+      <div id="infoDialogContent"></div>
+    </dialog>
+    <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
